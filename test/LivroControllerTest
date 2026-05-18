@@ -1,0 +1,44 @@
+package test;
+
+import controller.LivroController;
+import model.Livro;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class LivroControllerTest {
+
+    private LivroController controller;
+    private Livro livro;
+
+    @BeforeEach
+    void setUp() {
+        controller = new LivroController();
+
+        livro = new Livro(
+                "Padrões de Projeto",
+                "GoF",
+                true
+        );
+    }
+
+    @Test
+    void testCriarLivro() {
+        assertDoesNotThrow(() -> controller.criar(livro));
+    }
+
+    @Test
+    void testRemoverLivro() {
+        controller.criar(livro);
+
+        assertDoesNotThrow(() -> controller.remover(livro));
+    }
+
+    @Test
+    void testDetalharLivro() {
+        controller.criar(livro);
+
+        assertDoesNotThrow(() -> controller.detalhar(livro));
+    }
+}

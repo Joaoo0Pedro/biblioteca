@@ -1,0 +1,49 @@
+package test;
+
+import model.Funcionario;
+import model.Livro;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class FuncionarioTest {
+
+    private Funcionario funcionario;
+    private Livro livro;
+
+    @BeforeEach
+    void setUp() {
+        funcionario = new Funcionario(
+                "Carlos Silva",
+                "12345678900",
+                "Rua A",
+                "Brasileiro"
+        );
+
+        livro = new Livro(
+                "Clean Code",
+                "Robert C. Martin",
+                true
+        );
+    }
+
+    @Test
+    void testCadastrarLivro() {
+        funcionario.cadastrarLivro(livro);
+
+        assertTrue(livro.isDisponivel());
+    }
+
+    @Test
+    void testRemoverLivro() {
+        funcionario.removerLivro(livro);
+
+        assertNotNull(livro);
+    }
+
+    @Test
+    void testExibirDados() {
+        assertDoesNotThrow(() -> funcionario.exibirDados());
+    }
+}

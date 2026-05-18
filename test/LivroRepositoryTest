@@ -1,0 +1,53 @@
+package test;
+
+import model.Livro;
+import repository.LivroRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class LivroRepositoryTest {
+
+    private LivroRepository repository;
+    private Livro livro;
+
+    @BeforeEach
+    void setUp() {
+        repository = new LivroRepository();
+
+        livro = new Livro(
+                "Java POO",
+                "Deitel",
+                true
+        );
+    }
+
+    @Test
+    void testSalvarLivro() {
+        repository.save(livro);
+
+        Livro resultado = repository.findByIsbn("Java POO");
+
+        assertNotNull(resultado);
+    }
+
+    @Test
+    void testDeletarLivro() {
+        repository.save(livro);
+        repository.delete(livro);
+
+        Livro resultado = repository.findByIsbn("Java POO");
+
+        assertNull(resultado);
+    }
+
+    @Test
+    void testBuscarLivro() {
+        repository.save(livro);
+
+        Livro resultado = repository.findByIsbn("Java POO");
+
+        assertEquals("Java POO", resultado.getTitulo());
+    }
+}

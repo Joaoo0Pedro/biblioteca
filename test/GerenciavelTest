@@ -1,0 +1,41 @@
+package test;
+
+import interfaces.Gerenciavel;
+import model.Livro;
+import model.Funcionario;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class GerenciavelTest {
+
+    private Gerenciavel gerenciavel;
+    private Livro livro;
+
+    @BeforeEach
+    void setUp() {
+        gerenciavel = new Funcionario(
+                "Marcos",
+                "98765432100",
+                "Rua B",
+                "Brasileiro"
+        );
+
+        livro = new Livro(
+                "Estruturas de Dados",
+                "Nivio Ziviani",
+                true
+        );
+    }
+
+    @Test
+    void testCadastrarLivro() {
+        assertDoesNotThrow(() -> gerenciavel.cadastrarLivro(livro));
+    }
+
+    @Test
+    void testRemoverLivro() {
+        assertDoesNotThrow(() -> gerenciavel.removerLivro(livro));
+    }
+}
