@@ -1,0 +1,39 @@
+package biblioteca.test;
+
+import biblioteca.model.*;
+import biblioteca.repository.AluguelRepository;
+
+public class AluguelRepositoryTest {
+
+    public static void main(String[] args) {
+
+        Usuario usuario = new Usuario(
+                "99988877766",
+                "Lucas",
+                "lucas@email.com",
+                "Brasileiro"
+        );
+
+        Autor autor = new Autor("Tolkien", "Britânico");
+        Categoria categoria = new Categoria("Fantasia", "Fantasia medieval");
+
+        Livro livro = new Livro(
+                "555",
+                "O Hobbit",
+                autor,
+                categoria
+        );
+
+        Aluguel aluguel = new Aluguel(usuario, livro, 5);
+
+        AluguelRepository repository = new AluguelRepository();
+
+        repository.save(aluguel);
+
+        System.out.println(
+                "Quantidade de alugueis: " + repository.findAll().size()
+        );
+
+        repository.delete(aluguel);
+    }
+}

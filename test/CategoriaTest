@@ -1,0 +1,16 @@
+package biblioteca.test;
+
+import biblioteca.model.Categoria;
+
+public class CategoriaTest {
+
+    public static void main(String[] args) {
+
+        Categoria categoria = new Categoria(
+                "Tecnologia",
+                "Livros sobre programação"
+        );
+
+        categoria.exibirDados();
+    }
+}

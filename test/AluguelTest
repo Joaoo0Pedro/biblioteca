@@ -1,0 +1,31 @@
+package biblioteca.test;
+
+import biblioteca.model.*;
+
+public class AluguelTest {
+
+    public static void main(String[] args) {
+
+        Usuario usuario = new Usuario(
+                "10101010100",
+                "Pedro",
+                "pedro@email.com",
+                "Brasileiro"
+        );
+
+        Autor autor = new Autor("J.K Rowling", "Britânica");
+        Categoria categoria = new Categoria("Fantasia", "Livros de fantasia");
+
+        Livro livro = new Livro(
+                "777",
+                "Harry Potter",
+                autor,
+                categoria
+        );
+
+        Aluguel aluguel = new Aluguel(usuario, livro, 7);
+
+        aluguel.realizarRetirada();
+        aluguel.devolverLivro();
+    }
+}

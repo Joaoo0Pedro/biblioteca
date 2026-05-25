@@ -1,0 +1,21 @@
+package biblioteca.test;
+
+import biblioteca.model.Usuario;
+
+public class UsuarioTest {
+
+    public static void main(String[] args) {
+
+        Usuario usuario = new Usuario(
+                "55544433322",
+                "Carlos",
+                "carlos@email.com",
+                "Brasileiro"
+        );
+
+        usuario.exibirDados();
+        usuario.infoUsuario();
+        usuario.retirar();
+        usuario.devolver();
+    }
+}

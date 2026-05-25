@@ -1,0 +1,25 @@
+package biblioteca.test;
+
+import biblioteca.model.Autor;
+import biblioteca.model.Categoria;
+import biblioteca.model.Livro;
+
+public class LivroTest {
+
+    public static void main(String[] args) {
+
+        Autor autor = new Autor("George Orwell", "Inglês");
+        Categoria categoria = new Categoria("Distopia", "Livros distópicos");
+
+        Livro livro = new Livro(
+                "321",
+                "1984",
+                autor,
+                categoria
+        );
+
+        livro.exibirDados();
+
+        System.out.println("Disponível? " + livro.isDisponivel());
+    }
+}

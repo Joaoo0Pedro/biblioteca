@@ -1,0 +1,33 @@
+package biblioteca.test;
+
+import biblioteca.controller.UsuarioController;
+import biblioteca.model.Usuario;
+import biblioteca.repository.UsuarioRepository;
+import biblioteca.service.UsuarioService;
+
+public class UsuarioControllerTest {
+
+    public static void main(String[] args) {
+
+        Usuario usuario = new Usuario(
+                "45678912300",
+                "Mariana",
+                "mariana@email.com",
+                "Brasileira"
+        );
+
+        UsuarioRepository repository = new UsuarioRepository();
+        UsuarioService service = new UsuarioService(repository);
+        UsuarioController controller = new UsuarioController(service);
+
+        controller.criar(usuario);
+
+        Usuario resultado = repository.findByCpf("45678912300");
+
+        if (resultado != null) {
+            resultado.exibirDados();
+        }
+
+        controller.remover(usuario);
+    }
+}

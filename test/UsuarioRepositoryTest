@@ -1,0 +1,29 @@
+package biblioteca.test;
+
+import biblioteca.model.Usuario;
+import biblioteca.repository.UsuarioRepository;
+
+public class UsuarioRepositoryTest {
+
+    public static void main(String[] args) {
+
+        Usuario usuario = new Usuario(
+                "74185296300",
+                "Ricardo",
+                "ricardo@email.com",
+                "Brasileiro"
+        );
+
+        UsuarioRepository repository = new UsuarioRepository();
+
+        repository.save(usuario);
+
+        Usuario resultado = repository.findByCpf("74185296300");
+
+        if (resultado != null) {
+            resultado.exibirDados();
+        }
+
+        repository.delete(usuario);
+    }
+}

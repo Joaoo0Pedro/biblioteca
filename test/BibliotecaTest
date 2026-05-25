@@ -1,0 +1,33 @@
+package biblioteca.test;
+
+import biblioteca.model.*;
+
+public class BibliotecaTest {
+
+    public static void main(String[] args) {
+
+        Biblioteca biblioteca = new Biblioteca("Biblioteca Central");
+
+        Usuario usuario = new Usuario(
+                "98765432100",
+                "Maria",
+                "maria@email.com",
+                "Brasileira"
+        );
+
+        Autor autor = new Autor("Machado de Assis", "Brasileiro");
+        Categoria categoria = new Categoria("Romance", "Romances clássicos");
+
+        Livro livro = new Livro(
+                "111",
+                "Dom Casmurro",
+                autor,
+                categoria
+        );
+
+        biblioteca.adicionarLivro(livro);
+        biblioteca.adicionarUsuario(usuario);
+
+        biblioteca.exibirDados();
+    }
+}

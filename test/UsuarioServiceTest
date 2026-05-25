@@ -1,0 +1,31 @@
+package biblioteca.test;
+
+import biblioteca.model.Usuario;
+import biblioteca.repository.UsuarioRepository;
+import biblioteca.service.UsuarioService;
+
+public class UsuarioServiceTest {
+
+    public static void main(String[] args) {
+
+        Usuario usuario = new Usuario(
+                "12345678900",
+                "João",
+                "joao@email.com",
+                "Brasileiro"
+        );
+
+        UsuarioRepository repository = new UsuarioRepository();
+        UsuarioService service = new UsuarioService(repository);
+
+        service.cadastrarUsuario(usuario);
+
+        Usuario resultado = repository.findByCpf("12345678900");
+
+        if (resultado != null) {
+            resultado.exibirDados();
+        }
+
+        service.removerUsuario(usuario);
+    }
+}
